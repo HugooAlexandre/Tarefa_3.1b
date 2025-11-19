@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Patrocinadores</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-paw"></i> Animalec Admin</div>
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="dashboard.html">INÍCIO</a></li>
+                <li><a href="experts.html">ESPECIALISTAS</a></li>
+                <li><a href="sponsors.html" style="color: #3498db;">PATROCINADORES</a></li>
+                <li><a href="#">SAIR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Gestão de Patrocinadores</h1>
+        
+        <div class="button-group">
+            <button class="button add-button" onclick="toggleAddForm()"><i class="fas fa-plus"></i> Novo Patrocinador</button>
+            <a href="dashboard.html" class="button nav-button"><i class="fas fa-arrow-left"></i> Voltar</a>
+        </div>
+
+        <section id="addForm" class="add-form" style="display: none;">
+            <h2>Registar Novo Patrocinador</h2>
+            <label for="name">Nome do Patrocinador (Empresa/Pessoa):</label>
+            <input type="text" id="name" placeholder="Ex: BioVida Lda">
+            
+            <label for="animal">Animal Associado:</label>
+            <input type="text" id="animal" placeholder="Ex: Lobo Ibérico">
+            
+            <button class="button add-button" onclick="addSponsor()">Gravar</button>
+            <button class="button cancel-button" onclick="toggleAddForm()">Cancelar</button>
+        </section>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Patrocinador</th>
+                    <th>Animal Associado</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="sponsorTable">
+                <tr>
+                    <td data-label="Patrocinador">ZooLogic Tech</td>
+                    <td data-label="Animal Associado">Lince Ibérico</td>
+                    <td data-label="Ações">
+                        <span class="action-btn" onclick="editItem(this)">Editar</span> | 
+                        <span class="action-btn delete" onclick="deleteItem(this)">Excluir</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Patrocinador">Associação Verde</td>
+                    <td data-label="Animal Associado">Águia Imperial</td>
+                    <td data-label="Ações">
+                        <span class="action-btn" onclick="editItem(this)">Editar</span> | 
+                        <span class="action-btn delete" onclick="deleteItem(this)">Excluir</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-menu").classList.toggle("show");
+        }
+
+        function toggleAddForm() {
+            const form = document.getElementById("addForm");
+            form.style.display = form.style.display === "none" ? "block" : "none";
+            
+            if(form.style.display === "none") {
+                document.getElementById("name").value = "";
+                document.getElementById("animal").value = "";
+            }
+        }
+
+        function addSponsor() {
+            const name = document.getElementById("name").value;
+            const animal = document.getElementById("animal").value;
+
+            if (name && animal) {
+                const table = document.getElementById("sponsorTable");
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td data-label="Patrocinador">${name}</td>
+                    <td data-label="Animal Associado">${animal}</td>
+                    <td data-label="Ações">
+                        <span class="action-btn" onclick="editItem(this)">Editar</span> | 
+                        <span class="action-btn delete" onclick="deleteItem(this)">Excluir</span>
+                    </td>
+                `;
+                table.appendChild(row);
+                toggleAddForm();
+            } else {
+                alert("Por favor, preencha todos os campos.");
+            }
+        }
+
+        function deleteItem(element) {
+            if(confirm("Tem a certeza que deseja eliminar este patrocínio?")) {
+                element.closest("tr").remove();
+            }
+        }
+
+        function editItem(element) {
+            const row = element.closest("tr");
+            const name = row.cells[0].innerText;
+            alert("Funcionalidade de edição (Mockup) para: " + name);
+        }
+    </script>
+</body>
+</html>

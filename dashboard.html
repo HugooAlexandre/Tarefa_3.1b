@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animalec - Backoffice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-paw"></i> Animalec Admin</div>
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="dashboard.html">INÍCIO</a></li>
+                <li><a href="experts.html">ESPECIALISTAS</a></li>
+                <li><a href="sponsors.html">PATROCINADORES</a></li>
+                <li><a href="#">SAIR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Painel de Controlo</h1>
+        <p>Bem-vindo à área de administração. Selecione uma opção abaixo para gerir os conteúdos.</p>
+        
+        <div class="dashboard-grid">
+            <div class="card" onclick="window.location.href='experts.html'">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Gestão de Especialistas</h3>
+                <p>Adicionar, editar ou remover especialistas científicos.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='sponsors.html'">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Gestão de Patrocinadores</h3>
+                <p>Gerir empresas e padrinhos dos animais.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-hippo"></i>
+                <h3>Animais</h3>
+                <p>Gerir base de dados de animais (Brevemente).</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-question-circle"></i>
+                <h3>Quizzes</h3>
+                <p>Gerir perguntas e respostas (Brevemente).</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("nav-menu");
+            menu.classList.toggle("show");
+        }
+    </script>
+</body>
+</html>
